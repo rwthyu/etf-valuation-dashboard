@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球指数估值温度看板</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="header-left">
+        <h1 id="dashboard-title">指数温度：全球指数估值总表</h1>
+        <span id="update-date-badge" class="date-badge">(--.--.--)</span>
+      </div>
+      <div class="header-right">
+        <span class="meta-tag" id="data-source-tag">免费开源数据源 · 每日更新</span>
+        <span class="meta-tag" id="last-sync-tag">最近同步：--</span>
+      </div>
+    </header>
+
+    <section class="summary-card">
+      <div class="summary-gauges">
+        <div class="gauges-row">
+          <div class="gauge-item">
+            <div id="gauge-all-a" class="gauge-svg-wrap"></div>
+            <div class="gauge-label">沪深全A温度</div>
+          </div>
+          <div class="gauge-item">
+            <div id="gauge-erp" class="gauge-svg-wrap"></div>
+            <div class="gauge-label">股债利差温度</div>
+          </div>
+        </div>
+        <div class="market-status-line">
+          <span>全市场温度状态：</span>
+          <strong id="market-status-text">--</strong>
+        </div>
+        <div class="disclaimer">
+          （指数温度的高低不是投资的唯一依据，市场有风险，投资需谨慎）
+        </div>
+      </div>
+
+      <div class="summary-bars" id="macro-bars">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab-btn active" data-category="all">全部</button>
+      </div>
+      <div class="toolbar-right">
+        <label class="toggle-filter" title="默认隐藏历史数据不足5年或暂无分位的低置信度指数，勾选后显示">
+          <input type="checkbox" id="show-low-conf-toggle" />
+          <span>显示低置信度</span>
+        </label>
+        <input type="text" id="search-input" class="search-input" placeholder="搜索指数名称 / 场内 / 场外代码..." />
+        <select id="sort-select" class="sort-select">
+          <option value="temp_asc">温度从低到高</option>
+          <option value="temp_desc">温度从高到低</option>
+          <option value="pe_pct_asc">PE百分位从低到高</option>
+          <option value="pb_pct_asc">PB百分位从低到高</option>
+          <option value="div_desc">股息率从高到低</option>
+          <option value="default">默认分组顺序</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="tables-container">
+      <div class="empty-state">正在加载估值数据，请先运行 <code>update_data.py</code> 生成最新数据...</div>
+    </main>
+
+    <footer class="page-footer">
+      <div>温度计算规则：优先使用近 <strong>15年</strong> 历史数据计算 PE/PB 百分位（不足 15 年则自动采用近 <strong>10年</strong> 或上市以来全部数据），综合加权得出指数温度。</div>
+      <div>点击场内/场外代码可一键复制 · 配置文件位于 <code>config/indices.json</code></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script src="data/dashboard_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
