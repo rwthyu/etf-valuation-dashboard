@@ -218,8 +218,8 @@ def fetch_buffett_index() -> tuple[float | None, float | None]:
             val = mkt / gdp * 100.0 if gdp > 0 else None
             hist = (df["总市值"] / df["GDP"] * 100.0).dropna().tolist()
             return val, calc_percentile(hist, val)
-    except Exception as exc:
-        logger.info("Buffett index unavailable from legulegu: %s", exc)
+    except Exception:
+        logger.info("Buffett index skipped (legulegu unreachable in current network); continuing...")
     return None, None
 
 
@@ -281,7 +281,10 @@ def main() -> None:
     new_temps_map: dict[str, float] = {}
     all_a_pe_history: list[tuple[datetime, float]] = []
 
-    for item in config.get("indices", []):
+    indices_cfg = config.get("indices", [])
+    total_cnt = len(indices_cfg)
+    for pos, item in enumerate(indices_cfg, start=1):
+        logger.info("[%d/%d] Updating %s...", pos, total_cnt, item["name"])
         idx_id = item["id"]
         dj_code = item.get("danjuan_code")
         cs_code = item.get("csindex_code")
