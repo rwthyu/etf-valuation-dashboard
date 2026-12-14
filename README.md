@@ -75,6 +75,8 @@ python update_data.py
 
 默认会在 Windows 任务计划程序中注册名为 `ETF_Valuation_Dashboard_Daily` 的任务，每天 `18:30` 自动执行 `update_data.py`（也可通过参数自定义时间，例如 `.\setup_daily_task.ps1 -RunTime "19:00"`）。
 
+在线更新
+刷新 https://rwthyu.github.io/etf-valuation-dashboard
 ---
 
 ## 指标与计算规则说明
