@@ -1,5 +1,15 @@
-(function () {
-  const data = window.DASHBOARD_DATA;
+(async function () {
+  let data = window.DASHBOARD_DATA;
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    try {
+      const resp = await fetch(`data/dashboard_data.json?t=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        data = await resp.json();
+      }
+    } catch (_) {
+      // Fallback to window.DASHBOARD_DATA
+    }
+  }
   const tablesContainer = document.getElementById("tables-container");
   const macroBarsEl = document.getElementById("macro-bars");
   const categoryTabsEl = document.getElementById("category-tabs");
